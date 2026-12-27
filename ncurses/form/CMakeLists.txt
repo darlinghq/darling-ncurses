@@ -58,6 +58,19 @@ target_link_libraries(form system ncurses)
 set_target_properties(form PROPERTIES OUTPUT_NAME "form.5.4")
 make_fat(form)
 
+if (DARLING_PPC)
+	darling_ppc_library(form
+		SOURCES ${form_sources}
+		DEFINITIONS ${NCURSES_LIBRARY_DEFINITIONS}
+		OUTPUT_NAME libform.5.4.dylib
+		INSTALL_NAME ${DYLIB_INSTALL_NAME}
+		COMPATIBILITY_VERSION ${DYLIB_COMPAT_VERSION}
+		CURRENT_VERSION ${DYLIB_CURRENT_VERSION}
+		LIBRARIES system ncurses
+		STATIC_LIBGCC)
+	darling_ppc_merge(form form)
+endif ()
+
 InstallSymlink("libform.5.4.dylib" "${CMAKE_INSTALL_PREFIX}/libexec/darling/usr/lib/libform.dylib")
 
 install(TARGETS form DESTINATION libexec/darling/usr/lib)

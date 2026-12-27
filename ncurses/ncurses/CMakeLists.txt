@@ -187,6 +187,19 @@ target_link_libraries(ncurses system)
 set_target_properties(ncurses PROPERTIES OUTPUT_NAME "ncurses.5.4")
 make_fat(ncurses)
 
+if (DARLING_PPC)
+	darling_ppc_library(ncurses
+		SOURCES ${ncurses_sources}
+		DEFINITIONS ${NCURSES_LIBRARY_DEFINITIONS}
+		OUTPUT_NAME libncurses.5.4.dylib
+		INSTALL_NAME ${DYLIB_INSTALL_NAME}
+		COMPATIBILITY_VERSION ${DYLIB_COMPAT_VERSION}
+		CURRENT_VERSION ${DYLIB_CURRENT_VERSION}
+		LIBRARIES system
+		STATIC_LIBGCC)
+	darling_ppc_merge(ncurses ncurses)
+endif ()
+
 InstallSymlink("libncurses.5.4.dylib" "${CMAKE_INSTALL_PREFIX}/libexec/darling/usr/lib/libncurses.dylib")
 
 install(TARGETS ncurses DESTINATION libexec/darling/usr/lib)

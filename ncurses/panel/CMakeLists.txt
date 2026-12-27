@@ -30,6 +30,19 @@ target_link_libraries(panel system ncurses)
 set_target_properties(panel PROPERTIES OUTPUT_NAME "panel.5.4")
 make_fat(panel)
 
+if (DARLING_PPC)
+	darling_ppc_library(panel
+		SOURCES ${panel_sources}
+		DEFINITIONS ${NCURSES_LIBRARY_DEFINITIONS}
+		OUTPUT_NAME libpanel.5.4.dylib
+		INSTALL_NAME ${DYLIB_INSTALL_NAME}
+		COMPATIBILITY_VERSION ${DYLIB_COMPAT_VERSION}
+		CURRENT_VERSION ${DYLIB_CURRENT_VERSION}
+		LIBRARIES system ncurses
+		STATIC_LIBGCC)
+	darling_ppc_merge(panel panel)
+endif ()
+
 InstallSymlink("libpanel.5.4.dylib" "${CMAKE_INSTALL_PREFIX}/libexec/darling/usr/lib/libpanel.dylib")
 
 install(TARGETS panel DESTINATION libexec/darling/usr/lib)
