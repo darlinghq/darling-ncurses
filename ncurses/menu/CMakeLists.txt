@@ -43,6 +43,19 @@ target_link_libraries(menu system ncurses)
 set_target_properties(menu PROPERTIES OUTPUT_NAME "menu.5.4")
 make_fat(menu)
 
+if (DARLING_PPC)
+	darling_ppc_library(menu
+		SOURCES ${menu_sources}
+		DEFINITIONS ${NCURSES_LIBRARY_DEFINITIONS}
+		OUTPUT_NAME libmenu.5.4.dylib
+		INSTALL_NAME ${DYLIB_INSTALL_NAME}
+		COMPATIBILITY_VERSION ${DYLIB_COMPAT_VERSION}
+		CURRENT_VERSION ${DYLIB_CURRENT_VERSION}
+		LIBRARIES system ncurses
+		STATIC_LIBGCC)
+	darling_ppc_merge(menu menu)
+endif ()
+
 InstallSymlink("libmenu.5.4.dylib" "${CMAKE_INSTALL_PREFIX}/libexec/darling/usr/lib/libmenu.dylib")
 
 install(TARGETS menu DESTINATION libexec/darling/usr/lib)
